@@ -1,5 +1,5 @@
 $breakpoint-tablet: 768px;
-$breakpoint-desktop: 1440px;
+$breakpoint-desktop: 1024px;
 
 @mixin tablet {
   @media (min-width: #{$breakpoint-tablet}) {

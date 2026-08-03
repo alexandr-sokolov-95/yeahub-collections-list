@@ -1,0 +1,23 @@
+.list {
+    display: flex;
+    gap: var(--spacing-14);
+    flex-wrap: wrap;
+    align-items: center;
+
+    &.vertical {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    &.gap-no-gap {
+        gap: 0;
+    }
+
+    &.gap-small {
+        gap: var(--spacing-8)
+    }
+
+    &.gap-large {
+        gap: var(--spacing-16)
+    }
+}

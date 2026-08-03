@@ -1,0 +1,101 @@
+.element {
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    column-gap: var(--spacing-8);
+    border-radius: var(--spacing-12);
+    cursor: pointer;
+
+    &.is-inline {
+        display: inline-flex;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+}
+
+$sizes: (
+    small: (
+        font-size: var(--font-size-base)
+    ),
+    medium: (
+        font-size: var(--font-size-md)
+    ),
+    large: (
+        font-size: rem(18, 16)
+    )
+);
+
+@each $name, $props in $sizes {
+    .size-#{$name} {
+        font-size: map-get($props, font-size);
+    }
+};
+
+.variant-inline {
+    color: var(--color-accent);
+
+    &:hover {
+        color: var(--color-accent-hover);
+        text-decoration: underline;
+    }
+
+    &:active {
+        color: var(--color-accent-pressed);
+    }
+}
+
+.variant-text {
+    color: var(--color-text-primary);
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:active {
+        color: var(--color-accent-pressed); 
+    }
+}
+
+.variant-primary {
+    padding: var(--spacing-12) var(--spacing-28);
+    color: var(--color-white);
+    background-color: var(--color-accent);
+
+    &:hover {
+        background-color: var(--color-accent-hover);
+    }
+
+    &:active {
+        background-color: var(--color-accent-pressed);
+    }
+}
+
+.variant-secondary {
+    padding: var(--spacing-12) var(--spacing-28);
+
+    &:hover {
+        background-color: var(--color-bg-page);
+    }
+}
+
+.variant-outline {
+    padding: var(--spacing-12) var(--spacing-28);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+
+    &:hover {
+        background-color: var(--color-accent-hover);
+    }
+}
+
+.icon {
+    display: block;
+    width: var(--spacing-24);
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    flex: none;
+    color: currentColor;
+}

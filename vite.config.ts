@@ -10,9 +10,10 @@ export default defineConfig({
       scss: {
         loadPaths: [path.resolve(__dirname, 'src')],
         additionalData: (source: string, filename: string) => {
-          // защита от самоимпорта — breakpoints.scss не должен инклудить сам себя
-          if (filename.includes('breakpoints.scss')) return source;
-          return `@use "styles/breakpoints" as *;\n${source}`;
+          if (filename.includes('breakpoints.scss') || filename.includes('functions.scss')) {
+            return source;
+          }
+          return `@use "styles/breakpoints" as *;\n@use "styles/functions" as *;\n${source}`;
         },
       },
     },

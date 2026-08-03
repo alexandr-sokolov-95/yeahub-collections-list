@@ -1,0 +1,15 @@
+.card {
+    background-color: var(--color-white);
+    padding-inline: var(--spacing-10);
+    padding-block: var(--spacing-20);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+
+    @include tablet {
+        padding-inline: var(--spacing-16);
+    }
+
+    @include desktop {
+        padding-inline: var(--spacing-20);
+    }
+}

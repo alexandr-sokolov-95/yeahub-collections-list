@@ -17,9 +17,12 @@ export interface IBaseItem<TId extends string | number = number> {
   updatedAt: string;
 }
 
-export interface ICollectionResponse<T> {
+export interface IPaginationResponse {
   page: number;
   limit: number;
   total: number;
+}
+
+export interface ICollectionResponse<T> extends IPaginationResponse {
   data: T[];
 }
